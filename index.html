@@ -105,9 +105,24 @@ img{max-width:100%;display:block;}
 button{font-family:inherit;cursor:pointer;}
 a{color:inherit;text-decoration:none;}
 ::selection{background:var(--gold);color:var(--teal-deep);}
-.wrap{max-width:1180px;margin:0 auto;padding:0 1.75rem;}
+.wrap{
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 1.75rem;
+  display: block;
+  box-sizing: border-box;
+}
+
+/* This fixes the collapsing structure on production live links */
+.bundle-grid, .feat-grid, .steps {
+  display: grid;
+  width: 100%;
+  min-height: 1px;
+}
 
 /* ── LOADER ── */
+
 #pageLoader{position:fixed;inset:0;background:var(--teal-deep);z-index:9999;display:flex;align-items:center;justify-content:center;transition:opacity .5s var(--out),visibility .5s;}
 #pageLoader.hidden{opacity:0;visibility:hidden;}
 .loader-mark{font-family:'Fraunces',serif;font-style:italic;font-weight:600;font-size:2.2rem;color:var(--gold2);letter-spacing:-0.02em;display:flex;align-items:center;gap:.6rem;}
